@@ -82,6 +82,11 @@ public partial class DebugMod : BaseUnityPlugin
 
     public static bool Invincible => playerInvincible || noclip && settings.NoclipGivesInvincibility;
 
+    /// <summary>
+    /// Custom crests added by other mods (crest name to tile icon), shown after the base game crests. See AddCustomCrest.
+    /// </summary>
+    internal readonly Dictionary<string, Sprite> CustomCrests = new();
+
     public static readonly Dictionary<string, BindAction> bindActions = new();
     internal static readonly Dictionary<MethodInfo, BindAction> bindsByMethod = new();
     public static event Action<string, Binding?> bindUpdated;
